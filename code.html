@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Aetheris | Beyond Horizon</title>
+<!-- Fonts & Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Sora:wght@400;600;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.cdnfonts.com/css/geist" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;family=Inter:wght@100..900&amp;family=Sora:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "surface-bright": "#393939",
+                "background": "#131313",
+                "on-primary-fixed": "#1a1c1c",
+                "inverse-on-surface": "#303030",
+                "on-background": "#e2e2e2",
+                "on-secondary-fixed-variant": "#2f2ebe",
+                "surface-dim": "#131313",
+                "secondary-fixed-dim": "#c0c1ff",
+                "on-primary-container": "#636565",
+                "primary-fixed-dim": "#c6c6c7",
+                "primary": "#ffffff",
+                "on-tertiary-fixed-variant": "#41474e",
+                "on-secondary": "#1000a9",
+                "error-container": "#93000a",
+                "tertiary-container": "#dde3eb",
+                "surface-container-low": "#1b1b1b",
+                "primary-container": "#e2e2e2",
+                "on-secondary-fixed": "#07006c",
+                "error": "#ffb4ab",
+                "surface-tint": "#c6c6c7",
+                "on-surface": "#e2e2e2",
+                "outline": "#8e9192",
+                "surface-variant": "#353535",
+                "tertiary-fixed-dim": "#c1c7cf",
+                "on-error": "#690005",
+                "secondary-container": "#3131c0",
+                "primary-fixed": "#e2e2e2",
+                "surface-container-high": "#2a2a2a",
+                "outline-variant": "#444748",
+                "inverse-surface": "#e2e2e2",
+                "on-tertiary-container": "#5f656c",
+                "surface-container-lowest": "#0e0e0e",
+                "on-primary-fixed-variant": "#454747",
+                "surface": "#131313",
+                "tertiary-fixed": "#dde3eb",
+                "on-primary": "#2f3131",
+                "inverse-primary": "#5d5f5f",
+                "on-secondary-container": "#b0b2ff",
+                "secondary": "#c0c1ff",
+                "on-tertiary-fixed": "#161c22",
+                "tertiary": "#ffffff",
+                "on-error-container": "#ffdad6",
+                "surface-container-highest": "#353535",
+                "surface-container": "#1f1f1f",
+                "secondary-fixed": "#e1e0ff",
+                "on-surface-variant": "#c4c7c8",
+                "on-tertiary": "#2b3137"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+            },
+            "spacing": {
+                "container-max": "1440px",
+                "margin-mobile": "24px",
+                "gutter": "32px",
+                "section-gap": "160px",
+                "margin-desktop": "80px"
+            },
+            "fontFamily": {
+                "body-md": ["Inter"],
+                "display-2xl": ["Sora"],
+                "headline-lg-mobile": ["Sora"],
+                "body-lg": ["Inter"],
+                "display-2xl-mobile": ["Sora"],
+                "label-sm": ["Geist"],
+                "headline-lg": ["Sora"]
+            },
+            "fontSize": {
+                "body-md": ["16px", {"lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400"}],
+                "display-2xl": ["72px", {"lineHeight": "80px", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                "headline-lg-mobile": ["32px", {"lineHeight": "38px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                "body-lg": ["18px", {"lineHeight": "28px", "letterSpacing": "0em", "fontWeight": "400"}],
+                "display-2xl-mobile": ["48px", {"lineHeight": "52px", "letterSpacing": "0.02em", "fontWeight": "700"}],
+                "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "500"}],
+                "headline-lg": ["40px", {"lineHeight": "48px", "letterSpacing": "0.02em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #000000;
+            color: #ffffff;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(24px);
+            border: 0.5px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .starlight-glow:hover {
+            box-shadow: 0 0 50px rgba(49, 49, 192, 0.15);
+        }
+
+        .text-gradient {
+            background: linear-gradient(180deg, #FFFFFF 0%, rgba(255, 255, 255, 0.4) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        @keyframes fade-in-up {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-reveal {
+            animation: fade-in-up 1s cubic-bezier(0.2, 0, 0.2, 1) forwards;
+        }
+
+        /* Smooth Scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body class="font-body-md text-body-md selection:bg-primary selection:text-background">
+<!-- Top Navigation -->
+<nav class="fixed top-0 w-full z-50 flex justify-between items-center px-margin-mobile md:px-margin-desktop py-6 bg-white/3 dark:bg-white/3 backdrop-blur-[24px] border-b border-white/10">
+<div class="font-display-2xl text-2xl md:text-display-2xl font-bold tracking-tighter text-primary dark:text-primary">
+            Aetheris
+        </div>
+<div class="hidden md:flex items-center gap-10 font-body-md text-body-md">
+<a class="text-on-surface-variant dark:text-on-surface-variant hover:text-primary transition-colors duration-300" href="#mission">Mission</a>
+<a class="text-primary dark:text-primary border-b-2 border-primary pb-1" href="#planets">Planets</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant hover:text-primary transition-colors duration-300" href="#store">Store</a>
+</div>
+<div class="flex items-center gap-6">
+<button class="material-symbols-outlined text-primary hover:opacity-70 transition-opacity">shopping_cart</button>
+<button class="material-symbols-outlined text-primary hover:opacity-70 transition-opacity">account_circle</button>
+<button class="px-6 py-2 bg-primary text-background font-medium rounded-full scale-up-[1.01] transition-transform duration-500 hidden md:block">
+                Initialize
+            </button>
+</div>
+</nav>
+<main>
+<!-- Section 1: Hero -->
+<section class="relative h-screen flex items-center justify-center overflow-hidden">
+<!-- 3D Earth Orbit Animation Background -->
+<video class="absolute inset-0 w-full h-full object-cover z-0" src="Saturn_rotating_with_rings_202607051438.mp4" autoplay loop muted playsinline></video>
+<div class="absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-black z-10"></div>
+<div class="relative z-20 text-center px-margin-mobile max-w-4xl animate-reveal">
+<span class="font-label-sm text-label-sm uppercase tracking-[0.4em] text-primary/60 mb-6 block">Aerospace Engineering</span>
+<h1 class="font-display-2xl text-display-2xl-mobile md:text-display-2xl text-gradient leading-tight mb-8">
+                    Beyond Horizon
+                </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto mb-10">
+                    The next frontier of human civilization awaits. Experience the cosmos with unparalleled precision, safety, and architectural elegance.
+                </p>
+<div class="flex flex-col md:flex-row gap-4 justify-center">
+<button class="px-10 py-4 bg-primary text-background font-semibold rounded-full hover:scale-105 transition-transform duration-300">
+                        Initialize
+                    </button>
+<button class="px-10 py-4 border border-white/30 text-primary font-semibold rounded-full hover:border-white transition-colors duration-300 backdrop-blur-sm">
+                        View Dossier
+                    </button>
+</div>
+</div>
+<!-- Scroll Indicator -->
+<div class="absolute bottom-10 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-4 opacity-50">
+<span class="font-label-sm text-label-sm uppercase tracking-widest">Descent</span>
+<div class="w-[1px] h-12 bg-gradient-to-b from-white to-transparent"></div>
+</div>
+</section>
+<!-- Section 2: Mission -->
+<section class="py-section-gap px-margin-mobile md:px-margin-desktop bg-black relative" id="mission">
+<div class="max-w-container-max mx-auto">
+<div class="flex flex-col lg:flex-row gap-gutter items-end mb-24">
+<div class="lg:w-7/12">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-secondary mb-4 block">Manifesto</span>
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-white mb-6">Orbital Standard</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl">
+                            Aetheris represents the pinnacle of orbital operations. We don't just travel; we inhabit, sustain, and expand the definition of human presence in the stars.
+                        </p>
+</div>
+</div>
+<!-- Three Pillars Bento-ish Layout -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Sustainability -->
+<div class="glass-panel p-10 rounded-xl group starlight-glow transition-all duration-500 flex flex-col h-[400px]">
+<span class="material-symbols-outlined text-4xl text-primary mb-auto" data-weight="fill">eco</span>
+<div>
+<h3 class="font-headline-lg text-2xl text-white mb-4">Sustainability</h3>
+<p class="font-body-md text-on-surface-variant">Closed-loop life support systems that redefine ecological efficiency in the void.</p>
+</div>
+</div>
+<!-- Innovation -->
+<div class="glass-panel p-10 rounded-xl group starlight-glow transition-all duration-500 flex flex-col h-[400px] md:mt-12">
+<span class="material-symbols-outlined text-4xl text-primary mb-auto" data-weight="fill">bolt</span>
+<div>
+<h3 class="font-headline-lg text-2xl text-white mb-4">Innovation</h3>
+<p class="font-body-md text-on-surface-variant">Proprietary ion-pulse propulsion and smart-matter hull shielding for safe transit.</p>
+</div>
+</div>
+<!-- Discovery -->
+<div class="glass-panel p-10 rounded-xl group starlight-glow transition-all duration-500 flex flex-col h-[400px]">
+<span class="material-symbols-outlined text-4xl text-primary mb-auto" data-weight="fill">explore</span>
+<div>
+<h3 class="font-headline-lg text-2xl text-white mb-4">Discovery</h3>
+<p class="font-body-md text-on-surface-variant">Mapping the uncharted sectors of our neighboring systems for future generations.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 3: Planetary Directory -->
+<section class="py-section-gap px-margin-mobile md:px-margin-desktop" id="planets">
+<div class="max-w-container-max mx-auto">
+<div class="flex flex-col items-center text-center mb-24">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-primary/40 mb-4 block">Active Deployments</span>
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-white">Celestial Catalog</h2>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+<!-- Gaia Prime -->
+<div class="group relative overflow-hidden rounded-xl h-[600px] glass-panel border-white/5 cursor-pointer">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-1000 group-hover:scale-110" data-alt="A cinematic, high-resolution view of a lush, earth-like planet with swirling white clouds and vibrant turquoise oceans. The atmosphere glows with a soft, ethereal light against the pure black background of space. Minimalist UI elements float over the surface, highlighting terraforming zones in a clean, aerospace-inspired aesthetic." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDw1qu_gwCl42EH_cM8mk-2Xvl_uPd_DvBcpmpZ0pwvDAJ4YBzfvD6bRualiE4joPE6w463QdNZL7_p8NRF0IM83czpewT9ciZvzKDt7yonPWy2zQqmJY_AefDfVZ1e71lHeOK2qyT8Bmruv5rD2eBOG_9cvRFy6ntYl7Y5fGB5OAQVc_erBzdKTkX2SgzcqhJZ-dZRnGydcFHBLold76jLDrrmPWuFZ1XRcw11h1UKieedLKX0aurgrA2wdIjx2vyUMHac0tBWKQE')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent"></div>
+<div class="absolute bottom-0 p-10 w-full">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-primary mb-2 block">Sector 01</span>
+<h3 class="font-display-2xl text-4xl text-white mb-2">Gaia Prime</h3>
+<div class="flex justify-between items-center opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+<p class="font-body-md text-on-surface-variant max-w-xs">Habitable terra-zone with optimal biological synergy.</p>
+<span class="material-symbols-outlined text-primary text-3xl">arrow_forward_ios</span>
+</div>
+</div>
+</div>
+<!-- Chronos IV -->
+<div class="group relative overflow-hidden rounded-xl h-[600px] glass-panel border-white/5 cursor-pointer">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-1000 group-hover:scale-110" data-alt="A detailed image of a massive gas giant with amber and gold atmospheric bands. A network of sleek, silver space stations is docked in its orbit, glowing with faint blue navigational lights. The scene is shot with a wide-angle lens, emphasizing the immense scale of the planet and the minimalist precision of the human-made structures." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDT3OKPo3jza8NuzYDt3zWDhFXQPnN0jGwJEVbMP9NFzSCbBA17LuLAZfUSAlifET3SUqHT2Bn2iKNO6f5Dj7N0LRxNJVYBwoe6ynIaJuJ5kTVUrkILRDDeY1s29Ud7c-Q3E9sb2o1mWtlb6cb3vgpvq8FEW7PC5ySfZr3ityiI_Xl7wvPue_acc9jg_Nw7tvMTkDXrB9OB2dsZfFmRZcIeaU2aYr8-MPN-m3ST2kLBUyiHmGUpnn90dK4b0DpvLEa2zEio3noDZyo')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent"></div>
+<div class="absolute bottom-0 p-10 w-full">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-primary mb-2 block">Sector 09</span>
+<h3 class="font-display-2xl text-4xl text-white mb-2">Chronos IV</h3>
+<div class="flex justify-between items-center opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+<p class="font-body-md text-on-surface-variant max-w-xs">Deep-space research outpost orbiting a massive gas giant.</p>
+<span class="material-symbols-outlined text-primary text-3xl">arrow_forward_ios</span>
+</div>
+</div>
+</div>
+<!-- Azure 9 -->
+<div class="group relative overflow-hidden rounded-xl h-[500px] glass-panel border-white/5 cursor-pointer">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-1000 group-hover:scale-110" data-alt="A crystalline water-world with deep indigo oceans and floating ice formations that shimmer like diamonds. Soft, blue starlight reflects off the surface, creating a peaceful and futuristic atmosphere. The visual style is premium and clean, with a focus on cold colors and vast, quiet spaces that suggest high-fidelity technological discovery." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAExdElDrYyc4i2Ygwt_axOP3lmuhtXxQmfgC_DvUJ-DrD6sttvo-gXAVShmjKvpieOubpgVUAcRnD4yR8XP4XxuObIkQ_57Enoa9yenJQwJb6z8em8mBi_O9lVPg2rzUp7Pb3yFK6OCnh40-FlIYuZhE5IQjgpxiqqNZE1oq7xcr1UEGYa-8gR2_1q8ZDYOJaaZHhPFXcQN70GDV1x6rzLdwrt_mm0T0rPiG9VLzxjsWQQz5udenfBbp5ybNHIXn7UpTp8noH_3v8')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent"></div>
+<div class="absolute bottom-0 p-10 w-full">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-primary mb-2 block">Sector 14</span>
+<h3 class="font-display-2xl text-4xl text-white mb-2">Azure 9</h3>
+<div class="flex justify-between items-center opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+<p class="font-body-md text-on-surface-variant">Oceanic crystal crust exploration site.</p>
+<span class="material-symbols-outlined text-primary text-2xl">arrow_forward_ios</span>
+</div>
+</div>
+</div>
+<!-- Iron Veil -->
+<div class="group relative overflow-hidden rounded-xl h-[500px] glass-panel border-white/5 cursor-pointer">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-1000 group-hover:scale-110" data-alt="A stark, volcanic landscape under a dark, charcoal sky lit by distant nebulae. Molten iron flows like rivers between sharp, metallic peaks. The aesthetic is industrial yet refined, featuring high-contrast lighting and deep shadows that highlight the rugged beauty of an inhospitable, mineral-rich mining world in the Aetheris system." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDZd10ciH3LW7ysnb7Q43lL6_jJ0FTTS0Uwcop_MUU7XEeZU6L5TJpvn6KRjHmC4dKdncqXcyilTTcUjHMkaaea2JRoBnnb-ahzgx3F2PvE0ZyhNgOMrHrp0qIcxSMl-TRfBsD02FYZfMlI90AuBY3rtWNzbAJ2MtfNiS6V3QjzySL0N23-lVwEbHC2-GAYR7p6H1vajMlnWUoDhhLZN2-5QETaQP5iTaDIpIjipCa6_5bQOmpEG4NF6JGkp-o28pk1bL9ercltJyA')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent"></div>
+<div class="absolute bottom-0 p-10 w-full">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-primary mb-2 block">Sector 22</span>
+<h3 class="font-display-2xl text-4xl text-white mb-2">Iron Veil</h3>
+<div class="flex justify-between items-center opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+<p class="font-body-md text-on-surface-variant">Strategic mineral extraction and smelting nexus.</p>
+<span class="material-symbols-outlined text-primary text-2xl">arrow_forward_ios</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 4: Orbital Store -->
+<section class="py-section-gap px-margin-mobile md:px-margin-desktop bg-[#050505]" id="store">
+<div class="max-w-container-max mx-auto">
+<div class="flex flex-col md:flex-row justify-between items-baseline mb-24 border-b border-white/5 pb-10">
+<h2 class="font-headline-lg text-white">Orbital Store</h2>
+<a class="font-label-sm text-label-sm uppercase tracking-widest text-outline hover:text-white transition-colors" href="#">Browse Full Collection</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-10">
+<!-- Product 1 -->
+<div class="group">
+<div class="aspect-square glass-panel rounded-xl mb-6 overflow-hidden relative flex items-center justify-center p-8">
+<img class="w-full h-full object-contain transition-transform duration-500 group-hover:scale-110" data-alt="A high-end, minimalist luxury wristwatch designed for astronauts. It features a matte black titanium casing, an OLED moon-phase display, and a sleek, technical fabric strap. The lighting is dramatic and focused, highlighting the precision machining and premium materials of this 'Aetheris Chronograph' against a dark, cosmic background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCpQib99jOLIymwU2qSicQIvqze97mQfXTVX1RiIG7UezFjFgHlST-leq9g_FQHaRuXHOND335-7X89Y_-QmP3XFRnLWbFTab3bY7fnnif6khMo7IYEgmVp5UTGH7cKUHE2aSDNbCBqPD9C0N0qh0_QXdFphhRvPsEGkcG3OBX2fTGGNXUR_uNR7Cayg_YiWDtYiBckrvpRTk9TrXNQ0A2grJfXuXH3hsiuM7KL95ghVNJY6z-EqDQdEaACKBiHkdVVKAtCSnXYuv8"/>
+<button class="absolute bottom-4 right-4 w-10 h-10 bg-white text-black rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity translate-y-2 group-hover:translate-y-0">
+<span class="material-symbols-outlined text-sm">add</span>
+</button>
+</div>
+<h4 class="font-body-lg text-white mb-1">Chronograph IV</h4>
+<p class="font-label-sm text-on-surface-variant uppercase tracking-widest mb-2">Timekeeping</p>
+<p class="font-body-md text-primary">$4,200.00</p>
+</div>
+<!-- Product 2 -->
+<div class="group">
+<div class="aspect-square glass-panel rounded-xl mb-6 overflow-hidden relative flex items-center justify-center p-8">
+<img class="w-full h-full object-contain transition-transform duration-500 group-hover:scale-110" data-alt="A premium aerospace flight jacket made from a translucent, tech-fabric that reflects iridescent light. It has integrated glowing fiber-optic seams and minimalist utility pockets. The jacket is presented on a minimalist mannequin in a vast, dark hangar setting, evoking a sense of quiet luxury and high-tech fashion for the Aetheris brand." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDriMcwCG2CYefKYorWMmSxNpxUXFv0vR6Bryn08b53vl-iD8OnV3lmZlmWjF4nazveJop43gGu68aObuJLoe3qP1fWWSaYmN6R0FqhND9u16ashvzwB1q_OYP2pQh6tzO5DDVUIuUh8zH0krxYsNUvmnUBh636ARppujZOoEuAh3deB0Su8_hSlzQxOFAoZ-y3UOAjKlkjGGcJUm4HU5jOvSgbwKbVRcxl9d9xe2QFmwqxJny70iK1NoP_OLU5yF2IpNZSGIR-R9Y"/>
+<button class="absolute bottom-4 right-4 w-10 h-10 bg-white text-black rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity translate-y-2 group-hover:translate-y-0">
+<span class="material-symbols-outlined text-sm">add</span>
+</button>
+</div>
+<h4 class="font-body-lg text-white mb-1">EVA Flight Jacket</h4>
+<p class="font-label-sm text-on-surface-variant uppercase tracking-widest mb-2">Apparel</p>
+<p class="font-body-md text-primary">$1,850.00</p>
+</div>
+<!-- Product 3 -->
+<div class="group">
+<div class="aspect-square glass-panel rounded-xl mb-6 overflow-hidden relative flex items-center justify-center p-8">
+<img class="w-full h-full object-contain transition-transform duration-500 group-hover:scale-110" data-alt="A sleek, aerodynamic helmet designed for space travel, featuring a single-piece gold-tinted visor and a matte white composite shell. The helmet is displayed in a glass case with atmospheric fog and subtle blue laser lighting, emphasizing its role as a piece of high-performance orbital equipment for professional explorers." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAWgJJ9Y3Av_4WCEQA4ubmuiuqYcezKCVEnxLTITcQRNAenxBvc_BaFh349_ImHSRCqwvmgfjjfpkX4Gsl5fuTRUeLHaWfOCx9FUygEfw2sPwVy4bGVElFn_pXlgog8FGb7GRHxwjg22rbjx52KL3ggRcAUGiJ-uYb9XAcbZckJhWfkxjj0zvkqe5OlkUrCTNO9B7QDTabUj-r0X2N9yVAG59K5qyEWZZvqqqGm4mccXAhkdH682n-i7rcutjeisvA7Urebn-hY0SY"/>
+<button class="absolute bottom-4 right-4 w-10 h-10 bg-white text-black rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity translate-y-2 group-hover:translate-y-0">
+<span class="material-symbols-outlined text-sm">add</span>
+</button>
+</div>
+<h4 class="font-body-lg text-white mb-1">Apex Helmet</h4>
+<p class="font-label-sm text-on-surface-variant uppercase tracking-widest mb-2">Equipment</p>
+<p class="font-body-md text-primary">$9,400.00</p>
+</div>
+<!-- Product 4 -->
+<div class="group">
+<div class="aspect-square glass-panel rounded-xl mb-6 overflow-hidden relative flex items-center justify-center p-8">
+<img class="w-full h-full object-contain transition-transform duration-500 group-hover:scale-110" data-alt="A sophisticated matte black portable oxygen filtration unit with a compact, cylindrical design. It features a digital readout showing chemical compositions and a premium leather carry strap. The device is placed on a polished dark stone surface with soft, directional light casting elegant shadows, fitting the cosmic minimalist aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC9xMgPoh7brHNeu0aNJwOv1_5zPd4r8Ja0pKgVBUJ4Wt1aMYXjHnTMQQp55Kp6b9hTHH7b9lvX0xvQ5qqNBRwzG2aC90zOVoQqg5sNhL6Uhy1UsyMda8UlAvtxL_JB_WUuU0sCOJGNTXSiqAlsmgqG_5ljR0fZEky5Xb1nPNNzQ0PRlB6KEL5R5yLb9mJXsjf-sQ3HVwwpGS6syvG58IkI2btyQkcC3kgFRXZteXtSlDU6wyfXlj_fRM7phM-Bn0IPg2GhzT_zZ0E"/>
+<button class="absolute bottom-4 right-4 w-10 h-10 bg-white text-black rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity translate-y-2 group-hover:translate-y-0">
+<span class="material-symbols-outlined text-sm">add</span>
+</button>
+</div>
+<h4 class="font-body-lg text-white mb-1">Nexus Filter</h4>
+<p class="font-label-sm text-on-surface-variant uppercase tracking-widest mb-2">Survival</p>
+<p class="font-body-md text-primary">$720.00</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Final CTA -->
+<section class="py-section-gap px-margin-mobile relative overflow-hidden flex flex-col items-center">
+
+<div class="relative z-10 text-center max-w-3xl">
+<h2 class="font-display-2xl text-display-2xl-mobile md:text-headline-lg text-white mb-10">Start Your Trans-Orbital Journey.</h2>
+<button class="px-16 py-6 bg-primary text-black font-bold rounded-full text-lg hover:scale-105 transition-transform duration-500 shadow-[0_0_60px_rgba(255,255,255,0.2)]">
+                    Initialize Deployment
+                </button>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full px-margin-mobile md:px-margin-desktop py-gutter flex flex-col md:flex-row justify-between items-center gap-4 border-t border-white/5 bg-background dark:bg-background">
+<div class="font-display-2xl text-2xl text-primary">Aetheris</div>
+<div class="flex gap-8 order-3 md:order-2">
+<a class="font-label-sm text-label-sm uppercase tracking-widest text-outline hover:text-white transition-opacity duration-300" href="#">Privacy Policy</a>
+<a class="font-label-sm text-label-sm uppercase tracking-widest text-outline hover:text-white transition-opacity duration-300" href="#">Terms of Service</a>
+<a class="font-label-sm text-label-sm uppercase tracking-widest text-outline hover:text-white transition-opacity duration-300" href="#">Orbital Status</a>
+</div>
+<div class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface dark:text-on-surface order-2 md:order-3 text-center md:text-right">
+            © 2024 Aetheris Aerospace. All rights reserved.
+        </div>
+</footer>
+<!-- Micro-interaction Script -->
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const observerOptions = {
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animate-reveal');
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('section > div').forEach(div => {
+                div.style.opacity = '0';
+                observer.observe(div);
+            });
+        });
+
+        // Parallax Effect for Hero
+        window.addEventListener('scroll', () => {
+            const scroll = window.pageYOffset;
+            const heroText = document.querySelector('.animate-reveal');
+            if(heroText) {
+                heroText.style.transform = `translateY(${scroll * 0.4}px)`;
+                heroText.style.opacity = 1 - (scroll / 700);
+            }
+        });
+    </script>
+</body></html>
